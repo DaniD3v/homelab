@@ -25,3 +25,8 @@ name: netbird
 working_dir: netbird
 env_files:
   - secrets.sops.env
+---
+name: uschool
+working_dir: uschool
+env_files:
+  - secrets.sops.env

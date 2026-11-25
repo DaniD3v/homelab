@@ -38,3 +38,8 @@ mcp.danidev.vip {
 	import vpn-only
 	reverse_proxy obot:8080
 }
+
+school.danidev.vip {
+	import vpn-only
+	reverse_proxy uschool:8000
+}

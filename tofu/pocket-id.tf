@@ -29,6 +29,14 @@ output "obot_client_secret" {
   sensitive = true
 }
 
+resource "pocketid_client" "uschool" {
+  name                 = "uschool"
+  client_id            = "uschool"
+  is_public            = true
+  callback_urls        = ["https://school.danidev.vip/auth/callback"]
+  logout_callback_urls = ["https://school.danidev.vip"]
+}
+
 resource "pocketid_group" "librechat_admin" {
   name          = "librechat-admin"
   friendly_name = "LibreChat admins"

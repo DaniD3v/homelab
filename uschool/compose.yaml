@@ -1,0 +1,55 @@
+services:
+  uschool:
+    image: ghcr.io/danid3v-slop/uschool:sha-7dfd1065ef1636aa9b533289885da7019f929481@sha256:48bbb32aa46584fdd8b2b4b852fcd966ba561991748b7be96cd7ba55e01f5836
+    restart: unless-stopped
+
+    depends_on:
+      - db
+      - extract
+    environment:
+      PUBLIC_URL: https://school.danidev.vip
+      OIDC_ISSUER: https://auth.danidev.vip
+      OIDC_CLIENT_ID: uschool
+      EXTRACT_URL: http://extract:8000
+      EXTRACT_TOKEN: ${EXTRACT_TOKEN}
+      DATABASE_URL: postgres://uschool:${DB_PASSWORD}@db/uschool
+
+    volumes:
+      - data:/data
+    networks:
+      - default
+      - proxy
+
+    read_only: true
+    mem_limit: 512m
+
+  # Reads PDF and Office files for the search.
+  extract:
+    image: ghcr.io/xberg-io/xberg:1.5.4-core@sha256:36b2612f5c17a62430d5b240ab1ee3b939c76f6a1ceea1c79cb06bbf69798a8b
+    restart: unless-stopped
+    environment:
+      XBERG_API_TOKEN: ${EXTRACT_TOKEN}
+
+    read_only: true
+    mem_limit: 1g
+
+  db:
+    image: docker.io/pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: uschool
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - db:/var/lib/postgresql
+    mem_limit: 1g
+
+volumes:
+  data:
+  db:
+
+networks:
+  default:
+    internal: true
+  proxy:
+    external: true
