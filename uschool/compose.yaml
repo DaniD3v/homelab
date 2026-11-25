@@ -1,6 +1,6 @@
 services:
   uschool:
-    image: ghcr.io/danid3v-slop/uschool:sha-7dfd1065ef1636aa9b533289885da7019f929481@sha256:48bbb32aa46584fdd8b2b4b852fcd966ba561991748b7be96cd7ba55e01f5836
+    image: ghcr.io/danid3v-slop/uschool:sha-43b8ea7258ddedc7c5565eb5219ede59bca9034f@sha256:346c8f1a2efba6ec2e69c7e1fb37f4c7613882c3e32ea4dd19ff58be52c2f5ff
     restart: unless-stopped
 
     depends_on:
@@ -12,6 +12,9 @@ services:
       OIDC_CLIENT_ID: uschool
       EXTRACT_URL: http://extract:8000
       EXTRACT_TOKEN: ${EXTRACT_TOKEN}
+      # TEI on the Mac Studio, through OpenWrt rule Allow-Homelab-to-Mac-Temp.
+      EMBED_URL: http://10.20.0.9:3000/v1
+      EMBED_MODEL: perplexity-ai/pplx-embed-v1-0.6B
       DATABASE_URL: postgres://uschool:${DB_PASSWORD}@db/uschool
 
     volumes:
