@@ -27,6 +27,7 @@ services:
       OPENID_ADMIN_ROLE: librechat-admin
       OPENID_ADMIN_ROLE_PARAMETER_PATH: groups
       OPENID_ADMIN_ROLE_TOKEN_KIND: id
+      ADMIN_PANEL_URL: https://clanker-admin.danidev.vip
       CREDS_KEY:
       CREDS_IV:
       JWT_SECRET:
@@ -44,6 +45,23 @@ services:
       proxy:
         aliases:
           - librechat
+
+  admin-panel:
+    image: registry.librechat.ai/librechat-ai/librechat-admin-panel:1.1.0@sha256:766e518450da1adaea90fd17cbf7fb87e6d31cd8b23b38e9bfba0be2cf1c8d6a
+    restart: unless-stopped
+
+    depends_on:
+      - api
+    environment:
+      SESSION_SECRET: ${ADMIN_PANEL_SESSION_SECRET}
+      API_SERVER_URL: http://api:3080
+      VITE_API_BASE_URL: https://clanker.danidev.vip
+      ADMIN_SSO_ONLY: "true"
+    networks:
+      default:
+      proxy:
+        aliases:
+          - librechat-admin
 
   mongodb:
     image: docker.io/library/mongo:8.0.34@sha256:b9924c330a8bbc5800fe9c69f04a84e221eca7b28fd049a0354147d9908fa142

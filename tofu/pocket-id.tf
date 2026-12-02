@@ -10,10 +10,13 @@ resource "pocketid_client" "netbird" {
 }
 
 resource "pocketid_client" "librechat" {
-  name          = "LibreChat"
-  client_id     = "librechat"
-  is_public     = true
-  callback_urls = ["https://clanker.danidev.vip/oauth/openid/callback"]
+  name      = "LibreChat"
+  client_id = "librechat"
+  is_public = true
+  callback_urls = [
+    "https://clanker.danidev.vip/oauth/openid/callback",
+    "https://clanker.danidev.vip/api/admin/oauth/openid/callback",
+  ]
 }
 
 # Obot's OIDC auth provider sends users back to the root, which forwards to /oauth2/callback.
