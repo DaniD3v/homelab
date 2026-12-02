@@ -1,6 +1,6 @@
 services:
   uschool:
-    image: ghcr.io/danid3v-slop/uschool:sha-22e239c63af196474fc0d527c3dd0068771911d1@sha256:e4577ea807447e6f45fee38ae24b9784f164432ac6e5fe1bf453094b9d97dccc
+    image: ghcr.io/danid3v-slop/uschool:sha-81b2074265a8ca43df90d9fcbefdb1d36927d117@sha256:1f35e735f46dd8a045e3aafd3847cf58d382b7cdabde41da9b5ba5fa6899c868
     restart: unless-stopped
 
     depends_on:
