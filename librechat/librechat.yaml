@@ -28,9 +28,11 @@ mcpAppSandbox:
   url: https://apps.clanker.danidev.vip/api/mcp/sandbox
 
 mcpServers:
-  sandbox:
+  sandbox-mcp:
     type: streamable-http
     url: http://sandbox-mcp:8000/mcp
+    # The startup probe sends no token, so the 401 would be mistaken for an OAuth login.
+    requiresOAuth: false
     headers:
       Authorization: "Bearer ${SANDBOX_MCP_TOKEN}"
       X-User-Id: "{{LIBRECHAT_USER_ID}}"
