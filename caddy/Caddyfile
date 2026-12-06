@@ -34,7 +34,7 @@ clanker.danidev.vip {
 	reverse_proxy librechat:3080
 }
 
-clanker-admin.danidev.vip {
+admin.clanker.danidev.vip {
 	import vpn-only
 	reverse_proxy librechat-admin:3000
 }

@@ -27,7 +27,7 @@ services:
       OPENID_ADMIN_ROLE: librechat-admin
       OPENID_ADMIN_ROLE_PARAMETER_PATH: groups
       OPENID_ADMIN_ROLE_TOKEN_KIND: id
-      ADMIN_PANEL_URL: https://clanker-admin.danidev.vip
+      ADMIN_PANEL_URL: https://admin.clanker.danidev.vip
       CREDS_KEY:
       CREDS_IV:
       JWT_SECRET:
