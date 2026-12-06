@@ -42,12 +42,7 @@ admin.clanker.danidev.vip {
 # MCP App pages run on their own origin, so they can't read the chat's cookies.
 apps.clanker.danidev.vip {
 	import vpn-only
-	handle /api/mcp/sandbox {
-		reverse_proxy librechat:3080
-	}
-	handle {
-		respond 404
-	}
+	reverse_proxy /api/mcp/sandbox librechat:3080
 }
 
 mcp.danidev.vip {
