@@ -1,0 +1,38 @@
+services:
+  docker:
+    image: docker.io/library/docker:29.10.0-dind-rootless@sha256:5a703ad0d72cd5e4fb4beca8024d6eddef6d22a46ed1d9812bf3d24ff43ccbce
+    restart: unless-stopped
+
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined
+    devices:
+      - /dev/net/tun
+    volumes:
+      - docker:/home/rootless/.local/share/docker
+      - docker-socket:/run/user
+
+  sandbox-mcp:
+    image: ghcr.io/danid3v-slop/sandbox-mcp:sha-a06ac62ce9ca31aca5a26e7f4cdd4a6eadcd94d3@sha256:38bcbce0567dc99007038db07709c9bf863243da110ccab0e5e464bd69fece12
+    restart: unless-stopped
+
+    depends_on:
+      - docker
+    environment:
+      DOCKER_HOST: unix:///run/docker/1000/docker.sock
+      SANDBOX_MCP_TOKEN:
+    volumes:
+      - docker-socket:/run/docker
+    # LibreChat's network only; the sandboxes run inside `docker` and have no route here.
+    networks:
+      - mcp-sandbox
+
+volumes:
+  docker:
+  docker-socket:
+
+networks:
+  mcp-sandbox:
+    name: mcp-sandbox
+    internal: true

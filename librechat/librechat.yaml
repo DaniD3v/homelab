@@ -17,3 +17,21 @@ endpoints:
         fetch: true
       addParams:
         web_search: true
+
+mcpSettings:
+  apps: true
+  # LibreChat refuses private addresses, which includes every Docker container, unless listed.
+  allowedAddresses:
+    - sandbox-mcp:8000
+
+mcpAppSandbox:
+  url: https://apps.clanker.danidev.vip/api/mcp/sandbox
+
+mcpServers:
+  sandbox:
+    type: streamable-http
+    url: http://sandbox-mcp:8000/mcp
+    headers:
+      Authorization: "Bearer ${SANDBOX_MCP_TOKEN}"
+      X-User-Id: "{{LIBRECHAT_USER_ID}}"
+      X-Chat-Id: "{{LIBRECHAT_BODY_CONVERSATIONID}}"

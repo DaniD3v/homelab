@@ -1,7 +1,7 @@
 services:
   api:
-    # fork with native scheduling tools
-    image: ghcr.io/danid3v-slop/librechat-dev:496a022e96e1586e67bc4baf121a2e0f6e0788e0@sha256:ea69767ba841684c03d6cfdddc0d82ab3dada66cd62626a5dd06df30f41f2d7e
+    # fork with native scheduling tools and MCP App model context
+    image: ghcr.io/danid3v-slop/librechat-dev:2b0d44c837eb02fe697b4ef402390a5b13b81b2b@sha256:ed72d6ff43b1d4536cbc2d89d80088467a9d65cfd5fa12d41ad5fa3862d53ade
     restart: unless-stopped
 
     depends_on:
@@ -28,11 +28,13 @@ services:
       OPENID_ADMIN_ROLE_PARAMETER_PATH: groups
       OPENID_ADMIN_ROLE_TOKEN_KIND: id
       ADMIN_PANEL_URL: https://admin.clanker.danidev.vip
+      MCP_SANDBOX_FRAME_ANCESTORS: https://clanker.danidev.vip
       CREDS_KEY:
       CREDS_IV:
       JWT_SECRET:
       JWT_REFRESH_SECRET:
       OPENID_SESSION_SECRET:
+      SANDBOX_MCP_TOKEN:
 
     volumes:
       - ./librechat.yaml:/app/librechat.yaml:ro
@@ -45,6 +47,7 @@ services:
       proxy:
         aliases:
           - librechat
+      mcp-sandbox:
 
   admin-panel:
     image: registry.librechat.ai/librechat-ai/librechat-admin-panel:1.1.0@sha256:766e518450da1adaea90fd17cbf7fb87e6d31cd8b23b38e9bfba0be2cf1c8d6a
@@ -86,4 +89,6 @@ volumes:
 
 networks:
   proxy:
+    external: true
+  mcp-sandbox:
     external: true
