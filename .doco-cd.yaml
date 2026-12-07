@@ -5,6 +5,7 @@ name: sandbox
 working_dir: sandbox
 env_files:
   - secrets.sops.env
+  - ../shared.sops.env
 ---
 name: librechat
 working_dir: librechat
