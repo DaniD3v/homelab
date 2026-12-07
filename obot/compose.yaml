@@ -15,7 +15,7 @@ services:
 
   obot:
     # fork with a configurable MCP Docker host, a generic OIDC auth provider and no sales prompts
-    image: ghcr.io/danid3v-slop/obot:sha-ebb918bd4b87ea8841d18f4bedc4fddd2aa7a41f@sha256:300d56ec08e734b53e312789264be14a71b1e55cbb7208cefd190a7172eb613d
+    image: ghcr.io/danid3v-slop/obot:sha-816ef1906c0a83c350ec9adecf9ffa1227ce3e26@sha256:26d13e844d6f1af2495e5f91582d532f8bfa90b496d1d4016318ac84b59583d1
     restart: unless-stopped
 
     depends_on:
