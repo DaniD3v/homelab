@@ -10,6 +10,7 @@ name: librechat
 working_dir: librechat
 env_files:
   - secrets.sops.env
+  - ../shared.sops.env
 ---
 name: obot
 working_dir: obot
@@ -20,6 +21,7 @@ name: caddy
 working_dir: caddy
 env_files:
   - secrets.sops.env
+  - ../shared.sops.env
 ---
 name: pocket-id
 working_dir: pocket-id

@@ -37,3 +37,14 @@ mcpServers:
       Authorization: "Bearer ${SANDBOX_MCP_TOKEN}"
       X-User-Id: "{{LIBRECHAT_USER_ID}}"
       X-Chat-Id: "{{LIBRECHAT_BODY_CONVERSATIONID}}"
+
+  uschool:
+    type: streamable-http
+    url: https://school.danidev.vip/api/mcp
+
+    # The startup probe sends no bypass header, so Caddy's 403 would hide the OAuth login.
+    requiresOAuth: true
+    headers:
+      X-VPN-Bypass: "${VPN_BYPASS_TOKEN}"
+    oauth_headers:
+      X-VPN-Bypass: "${VPN_BYPASS_TOKEN}"

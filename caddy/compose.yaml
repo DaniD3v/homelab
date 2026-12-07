@@ -10,6 +10,8 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - data:/data
+    environment:
+      VPN_BYPASS_TOKEN:
     networks:
       - proxy
 

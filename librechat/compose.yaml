@@ -35,6 +35,7 @@ services:
       JWT_REFRESH_SECRET:
       OPENID_SESSION_SECRET:
       SANDBOX_MCP_TOKEN:
+      VPN_BYPASS_TOKEN:
 
     volumes:
       - ./librechat.yaml:/app/librechat.yaml:ro

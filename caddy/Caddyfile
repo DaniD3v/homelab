@@ -9,7 +9,11 @@
 }
 
 (vpn-only) {
-	@public not remote_ip 10.176.0.0/16 fd25:2656:b652:7123::/64
+	# LibreChat's own requests (MCP, OAuth) carry the bypass token instead of a VPN address.
+	@public {
+		not remote_ip 10.176.0.0/16 fd25:2656:b652:7123::/64
+		not header X-VPN-Bypass {$VPN_BYPASS_TOKEN}
+	}
 	respond @public 403
 }
 
