@@ -408,3 +408,7 @@ unused images, more than one sandbox daemon.
 
 - Network: sandboxes reach the internet and the home LAN. Keep, or block
   private address ranges on `sandbox-egress`.
+- Limits: the rootless sandbox daemon has no systemd, so Docker ignores the
+  per-chat CPU and memory limits (the deployed sandbox shows `memory.max max`).
+  Deferred; the host is a VM. Options: one cap on the `docker` container and
+  no per-chat limit fields, or rootful privileged dind.
