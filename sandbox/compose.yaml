@@ -14,7 +14,7 @@ services:
       - docker-socket:/run/user
 
   sandbox-mcp:
-    image: ghcr.io/danid3v-slop/sandbox-mcp:sha-a06ac62ce9ca31aca5a26e7f4cdd4a6eadcd94d3@sha256:38bcbce0567dc99007038db07709c9bf863243da110ccab0e5e464bd69fece12
+    image: ghcr.io/danid3v-slop/sandbox-mcp:sha-ad156062628d82d3f00aaa4de2e185529aedac91@sha256:4cf44f63da5559c5f5440c4f140b26c509ae10fb4e46aae0fb93fee79088e92a
     restart: unless-stopped
 
     depends_on:
