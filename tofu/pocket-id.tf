@@ -45,11 +45,18 @@ resource "pocketid_group" "librechat_admin" {
   friendly_name = "LibreChat admins"
 }
 
+resource "pocketid_group" "obot_admin" {
+  name          = "obot-admin"
+  friendly_name = "Obot admins"
+}
+
 # Agents sign in as this user to test LibreChat. See .agents/skills/librechat-agent-login.
 resource "pocketid_user" "clanker" {
-  username     = "clanker"
-  email        = "clanker@example.com"
-  first_name   = "Clanker"
-  last_name    = ""
-  display_name = "Clanker"
+  username       = "clanker"
+  email          = "clanker@example.com"
+  email_verified = true
+  first_name     = "Clanker"
+  last_name      = ""
+  display_name   = "Clanker"
+  groups         = [pocketid_group.obot_admin.id]
 }
