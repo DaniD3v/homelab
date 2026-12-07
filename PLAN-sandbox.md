@@ -219,6 +219,7 @@ def display_sandbox() -> CallToolResult
 # page only (_meta.ui.visibility = ["app"])
 def configure_sandbox(mounts: list[Mount], limits: Limits) -> CallToolResult
 def create_volume(name: str) -> CallToolResult
+def delete_volume(name: str) -> CallToolResult
 
 class Mount:
     volume: str           # Docker volume name
@@ -233,7 +234,8 @@ class Limits:
 `display_sandbox` was `display_mounts`; renamed because the page now covers
 limits too.
 
-`display_sandbox`, `configure_sandbox` and `create_volume` return the chat's
+`display_sandbox`, `configure_sandbox`, `create_volume` and `delete_volume`
+return the chat's
 current mounts, limits and the volumes the user may mount as
 `structuredContent` for the page, read from the container. The model's text
 content is one line ("Sandbox settings shown to the user"). After a successful
@@ -280,6 +282,7 @@ Tool errors (MCP `isError: true`, text the model or page sees):
 | relative or duplicate path, or inside `/work` | configure_sandbox |
 | limit not above 0, or rejected by Docker | configure_sandbox |
 | volume name invalid or already taken | create_volume |
+| volume not labeled for this user, or mounted by a sandbox | delete_volume |
 | image pull fails or exceeds `SANDBOX_PULL_TIMEOUT` | bash |
 | image without `sh` | bash |
 
@@ -309,16 +312,18 @@ Tool errors (MCP `isError: true`, text the model or page sees):
 
 Docker volumes on the sandbox daemon with the label
 `sandbox.user=<LibreChat user ID>`. The user creates them on the page
-(`create_volume`, which adds the label) or by hand; sandbox-mcp never deletes
-them. The page shows the user ID for the manual case.
+(`create_volume`, which adds the label) or by hand, and delete them there
+(`delete_volume`), which refuses volumes any of their sandboxes still mounts. The page shows the user ID for the manual case.
 
 ### Settings page
 
 `settings.html`, served at `ui://sandbox/settings` with
 `apps.add_html_resource` (the Python SDK's helper that serves HTML as an MCP
-App page). Mounts list, add row (path prefilled as `/mnt/<volume>`), a New
-volume button opening a small name dialog, CPU and memory fields (memory as
-text like `512M` or `2G`), and Save.
+App page). Mounts list, add row (path prefilled as `/mnt/<volume>`), CPU and
+memory fields (memory as text like `512M` or `2G`), and Save. Adding a mount
+or changing a mount's volume opens one volume picker: a field that filters the
+user's volumes (at most 5 shown), offers to create the typed name, and has a
+Delete button per volume that needs a second click.
 Invalid fields get a red underline and helper text; Save stays disabled while
 any field is invalid. Follows LibreChat's
 theme from the host context (light/dark). The JS class that implements the
@@ -372,7 +377,7 @@ Acceptance:
 - A second `bash` in a chat sees files from the first.
 - Changing `image` keeps `/work`, mounts and limits.
 - The model's tool list contains `bash` and `display_sandbox`, not
-  `configure_sandbox` or `create_volume`.
+  `configure_sandbox`, `create_volume` or `delete_volume`.
 - After saving a labeled volume on the page, the next `bash` sees it at its
   path, read-only when chosen. Unlabeled volumes and other users' volumes are
   rejected.
@@ -406,8 +411,10 @@ unused images, more than one sandbox daemon.
 
 ## Open
 
-- Network: sandboxes reach the internet and the home LAN. Keep, or block
-  private address ranges on `sandbox-egress`.
+- Network: LAN egress is limited in OpenWrt, not in the sandbox daemon.
+  Sandbox traffic leaves as the VM (`10.30.0.11`, zone `untrusted`), so it
+  shares the VM's exceptions: the Mac's TEI (`10.20.0.9:3000`) and the VM's
+  own published ports (Caddy's sites stay behind `vpn-only`).
 - Limits: the rootless sandbox daemon has no systemd, so Docker ignores the
   per-chat CPU and memory limits (the deployed sandbox shows `memory.max max`).
   Deferred; the host is a VM. Options: one cap on the `docker` container and
