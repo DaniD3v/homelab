@@ -27,6 +27,7 @@
 - Obot stores credentials unencrypted by default; configure an encryption provider.
 - Staging: a host or branch that deploys before main, promoted by merge.
 - Host setup as code: scripts that provision a fresh main VM through Incus cloud-init (Docker, doco-cd bootstrap). Today only the network config is in cloud-init; the rest was run by hand.
+- App data disk: an Incus block volume on pool `data`, mounted at `/var/lib/docker/volumes` in the main VM (fstab, no `nofail`), so compose keeps named volumes and the VM root holds only the OS and images. Own snapshot schedule (e.g. daily, 30 days); move existing volumes once with Docker stopped. Grows with `incus storage volume set … size=` plus `resize2fs`. Rejected: per-app volumes (setup per stack) and `filesystem` volumes (virtiofs without `--xattr`; OpenCloud's posix driver stores metadata in xattrs).
 - Off-site backups of the VMs: pick the target and tool (e.g. restic, `zfs send`) and whether they run in the guest or on the host. Until then only the local Incus snapshots exist.
 - Root redundancy once a second NVMe is bought: mirror the host's root across both NVMes (design then; ESPs on the raidz2 HDDs were rejected).
 - Host: `boot.tmp.cleanOnBoot = true`, so stale `/tmp` build results (`nh os` left 8 old system closures pinned) cannot pile up.

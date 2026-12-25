@@ -58,3 +58,8 @@ school.danidev.vip {
 	import vpn-only
 	reverse_proxy uschool:8000
 }
+
+files.danidev.vip {
+	import vpn-only
+	reverse_proxy opencloud:9200
+}

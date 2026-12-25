@@ -1,0 +1,5 @@
+directives:
+  connect-src:
+    - https://auth.danidev.vip
+  frame-src:
+    - https://auth.danidev.vip

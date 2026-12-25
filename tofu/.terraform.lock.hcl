@@ -5,7 +5,13 @@ provider "registry.opentofu.org/carlpett/sops" {
   version     = "1.4.1"
   constraints = "1.4.1"
   hashes = [
+    "h1:++2JmC1ykEcRLHiB7kRhqq9kfxH3H28zWWCGYJt6xwE=",
+    "h1:Bxls7vaSoHFx5oLyCC4BKWkF9A24QyYI+LDR0xwjyBo=",
+    "h1:CtjK3CV+eu5920uq2ma3cJrtPXgYqAhKoyNPsjsi2cE=",
     "h1:HyIxpskyTiLdJhGFJYzCk45IsG7zMe3K+y7em3k23BE=",
+    "h1:nTX8t1aP800EVoUFK9p7/IfSihRN3CAgTiawINe2CLY=",
+    "h1:vmBW+4J2FkW/zuDesBHYHpS4eqGZveI43AHwvDczzSw=",
+    "h1:znlUxdbGKlHDWA0hZ4E2nEW4h2x0fTsQD4pau4+KyRw=",
     "zh:4df8dea170a4cd926ca6ef0b9fa6fd1d8c1fa9bc9e78333d544a74c24e269cf9",
     "zh:5cf661333ec5d5cce3b7c0fc399052cf8f8c50f6cb0a50f5aec2f91d83685e1e",
     "zh:680616383404bc836a2d740a0dfae4691c18c8616f346e8fa795a1d790a2d888",
@@ -20,7 +26,15 @@ provider "registry.opentofu.org/trozz/pocketid" {
   version     = "2.5.0"
   constraints = "2.5.0"
   hashes = [
+    "h1:7bdTqJKwf5UtXtplGLAAgtLKNS1rryBGWKd5yUk2GJM=",
+    "h1:7g9c2khFnX+oanicnM33wN7zod+e/PiM2HiuouG7REs=",
+    "h1:Cx/wQ+vFIbsxLQ+XUU31glh0KzCfORkq+spiGmhNwoM=",
+    "h1:DdWuYYNdkZqdVmNUAKG3xuIIM6YneJlgrcrC/OhWcLE=",
+    "h1:FWCjlxCFZpM2dpWB5FfJL6vA2J6H+oyhlfGfzhHMfuw=",
+    "h1:RxwZk2ECNCao3qUTGKulHSkTVAS6r9RGibc1ZLzwiuw=",
     "h1:aAgOCj6N9Rq0weMtEjDPfwKLUAh3+Q+hqAnGwskKeac=",
+    "h1:hMs7GSbY6//o4+6GB90rO7TAbBlV2Z/oEq7BmwTbiEk=",
+    "h1:yVQqJuspNPysR3d8DsZ+KH+bnXfXsN3cz7/bim8Oq2M=",
     "zh:2006334802e3b9c960395a30c630a8250f47aa2d1b2fb095cd932179aaebc520",
     "zh:2eb4744c82f0c20f4f6f02629fdfbca0f20216c5f0f0ca20bf3ddea4db6ef422",
     "zh:2ffe44dadc6903e19de297166a3ea6bb7a53c30f2a95e6b7126ca46bcc5fd856",
